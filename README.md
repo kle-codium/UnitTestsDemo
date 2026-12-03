@@ -25,6 +25,8 @@ Ukážkové požiadavky sú v [UnitTestsDemo.API.http](UnitTestsDemo.API/UnitTes
 
 ## Štruktúra
 
+Štruktúra a rozhrania nižšie platia pre vetvy `after-refactor` a `solution`. Vo vetve `start` je všetka logika v jednej triede `Orders/OrderService.cs`. `PricingCalculator` ani rozhrania tam ešte neexistujú, vzniknú v cvičení 2.
+
 ```
 UnitTestsDemo.API/
   Program.cs                 endpointy a registrácia služieb
