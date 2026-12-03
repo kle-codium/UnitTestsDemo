@@ -1,0 +1,27 @@
+@UnitTestsDemo.API_HostAddress = http://localhost:5242
+
+### Objednávka v EUR (zľava 5 % od 500 EUR)
+POST {{UnitTestsDemo.API_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "lines": [
+    { "sku": "A-1", "unitPrice": 120.00, "quantity": 5 }
+  ]
+}
+
+### Objednávka v USD s promo kódom (volá externé API kurzov)
+POST {{UnitTestsDemo.API_HostAddress}}/orders
+Content-Type: application/json
+
+{
+  "lines": [
+    { "sku": "A-1", "unitPrice": 120.00, "quantity": 5 }
+  ],
+  "currency": "USD",
+  "promoCode": "SUMMER"
+}
+
+### Detail objednávky (vlož id z odpovede)
+GET {{UnitTestsDemo.API_HostAddress}}/orders/00000000-0000-0000-0000-000000000000
+Accept: application/json
