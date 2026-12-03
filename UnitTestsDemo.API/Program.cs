@@ -29,3 +29,6 @@ app.MapGet("/orders/{id:guid}", (Guid id, OrderService orders) =>
     orders.Get(id) is { } order ? Results.Ok(order) : Results.NotFound());
 
 app.Run();
+
+// Sprístupní Program testovaciemu projektu (WebApplicationFactory).
+public partial class Program;
