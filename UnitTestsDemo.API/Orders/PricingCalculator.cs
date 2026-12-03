@@ -15,6 +15,8 @@ public static class PricingCalculator
         if (promoCode == "SUMMER" && today.Month is >= 6 and <= 8)
             discount += 0.10m;
 
+        discount = Math.Min(discount, 0.15m);
+
         return Math.Round(subtotal * (1 - discount) * exchangeRate, 2);
     }
 }
