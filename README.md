@@ -2,8 +2,6 @@
 
 Malé demo API na precvičenie unit testovania. Slúži ako podklad pre workshop o unit testoch: najprv si povieme, aké druhy testov existujú a prečo samotné unit testy nestačia, a potom si na tomto projekte ukážeme, ako sa píšu a čo robia s návrhom kódu.
 
-Úvod do workshopu je v [nevyhody-unit-testingu.md](nevyhody-unit-testingu.md).
-
 ## Doména: cena objednávky
 
 API prijme objednávku, vypočíta jej cenu, uloží ju a pošle správu o novej objednávke.
