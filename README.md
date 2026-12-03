@@ -65,6 +65,7 @@ Zadania sú v priečinku [exercises](exercises). Robia sa postupne, každé na v
 
 | # | Cvičenie | Vetva |
 |---|---|---|
+| 0 | [Úvod: druhy testov](exercises/00-test-kinds.md) | bez kódu, čítanie pred cvičeniami |
 | 1 | [Skús to otestovať](exercises/01-feel-the-pain.md) | `start` |
 | 2 | [Sprav kód testovateľným](exercises/02-make-it-testable.md) | `start` |
 | 3 | [Napíš unit testy](exercises/03-write-tests.md) | `after-refactor` |
