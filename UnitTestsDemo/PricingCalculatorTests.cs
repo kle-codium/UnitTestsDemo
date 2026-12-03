@@ -72,6 +72,15 @@ public class PricingCalculatorTests
         Assert.Equal(10.01m, total);
     }
 
+    // Tiket: objednávka s množstvom -1 znížila celkovú cenu. Množstvo musí byť kladné.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Calculate_NonPositiveQuantity_Throws(int quantity)
+    {
+        Assert.Throws<ArgumentException>(() => PricingCalculator.Calculate(OneLine(100, quantity), null, December));
+    }
+
     [Fact]
     public void Calculate_ExchangeRate_ConvertsTheDiscountedTotal()
     {
