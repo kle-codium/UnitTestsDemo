@@ -17,6 +17,6 @@ public static class PricingCalculator
 
         discount = Math.Min(discount, 0.15m);
 
-        return Math.Round(subtotal * (1 - discount) * exchangeRate, 2);
+        return Math.Round(subtotal * (1 - discount) * exchangeRate, 2, MidpointRounding.AwayFromZero);
     }
 }
