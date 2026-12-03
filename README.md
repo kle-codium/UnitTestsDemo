@@ -57,6 +57,20 @@ Vonkajší svet je za rozhraniami v `Ports.cs`:
 | `after-refactor` | biznis logika vytiahnutá do `PricingCalculator`, závislosti za rozhraniami, správanie rovnaké |
 | `solution` | hotové testy a opravy chýb po jednotlivých krokoch (história commitov je súčasť riešenia) |
 
+## Cvičenia
+
+Zadania sú v priečinku [exercises](exercises). Robia sa postupne, každé na vetve, kde je potrebný kód.
+
+| # | Cvičenie | Vetva |
+|---|---|---|
+| 1 | [Skús to otestovať](exercises/01-feel-the-pain.md) | `start` |
+| 2 | [Sprav kód testovateľným](exercises/02-make-it-testable.md) | `start` |
+| 3 | [Napíš unit testy](exercises/03-write-tests.md) | `after-refactor` |
+| 4 | [Nájdi chybu v testoch](exercises/04-spot-the-flaw.md) | `after-refactor` |
+| 5 | [Oprava chyby test-first](exercises/05-test-first-bug-fix.md) | `after-refactor` |
+
+Vetva `solution` ukazuje riešenia a obsahuje odpovede ku cvičeniu 4.
+
 ## Spustenie
 
 API:
