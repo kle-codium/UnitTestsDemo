@@ -28,6 +28,6 @@ Konvencie:
 
 ## Overenie vlastných testov
 
-Test, ktorý nikdy nezlyhá, nie je užitočný. Skús v `PricingCalculator` zámerne pokaziť kód (napríklad `>= 500` zmeň na `> 500`) a spusti testy. Mal by zlyhať aspoň jeden. Potom kód vráť späť (`git checkout -- UnitTestsDemo.API`).
+Test, ktorý nikdy nezlyhá, nie je užitočný. Skús v `PricingCalculator` zámerne pokaziť kód (napríklad `>= 500` zmeň na `> 500`) a spusti testy. Mal by zlyhať aspoň jeden. Potom kód vráť späť
 
 Pokračuj cvičením 4.

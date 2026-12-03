@@ -70,21 +70,3 @@ Zadania sú v priečinku [exercises](exercises). Robia sa postupne, každé na v
 | 5 | [Oprava chyby test-first](exercises/05-test-first-bug-fix.md) | `after-refactor` |
 
 Vetva `solution` ukazuje riešenia a obsahuje odpovede ku cvičeniu 4.
-
-## Spustenie
-
-API:
-
-```powershell
-dotnet run --project UnitTestsDemo.API
-```
-
-Testy: cez Test Explorer vo Visual Studiu. Z terminálu ide spustiť testovací projekt priamo:
-
-```powershell
-dotnet run --project UnitTestsDemo/UnitTestsDemo.Tests.csproj
-```
-
-(`dotnet test` na .NET 10 SDK s xUnit v3 vyžaduje samostatné nastavenie testovacieho runnera.)
-
-Aplikácia zapisuje do súboru `orders.log` v pracovnom adresári a volá externé API s kurzami, takže pre objednávky v inej mene ako EUR potrebuje internet.
