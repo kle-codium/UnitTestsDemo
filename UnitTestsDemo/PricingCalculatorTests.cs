@@ -63,6 +63,15 @@ public class PricingCalculatorTests
         Assert.Equal(850m, total);
     }
 
+    // Tiket: celková cena 10,005 EUR sa zobrazila ako 10,00, má byť 10,01.
+    [Fact]
+    public void Calculate_TotalEndingWithHalfCent_RoundsUp()
+    {
+        var total = PricingCalculator.Calculate(OneLine(10.005m), null, December);
+
+        Assert.Equal(10.01m, total);
+    }
+
     [Fact]
     public void Calculate_ExchangeRate_ConvertsTheDiscountedTotal()
     {
