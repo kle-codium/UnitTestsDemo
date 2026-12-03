@@ -30,4 +30,8 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\UnitTestsDemo.API\UnitTestsDemo.API.csproj" />
+  </ItemGroup>
+
 </Project>
