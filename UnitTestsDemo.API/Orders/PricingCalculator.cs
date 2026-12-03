@@ -6,6 +6,9 @@ public static class PricingCalculator
     public static decimal Calculate(
         IReadOnlyCollection<OrderLine> lines, string? promoCode, DateOnly today, decimal exchangeRate = 1m)
     {
+        if (lines.Any(l => l.Quantity <= 0))
+            throw new ArgumentException("Quantity must be positive.", nameof(lines));
+
         var subtotal = lines.Sum(l => l.UnitPrice * l.Quantity);
 
         var discount = 0m;
