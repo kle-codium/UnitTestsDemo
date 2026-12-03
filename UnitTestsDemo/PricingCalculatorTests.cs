@@ -54,6 +54,15 @@ public class PricingCalculatorTests
         Assert.Equal(100m, total);
     }
 
+    // Tiket: zákazník s objednávkou 1000 EUR a promo kódom dostal zľavu 20 %, maximum je 15 %.
+    [Fact]
+    public void Calculate_TierAndSummerPromo_DiscountIsCappedAt15Percent()
+    {
+        var total = PricingCalculator.Calculate(OneLine(1000), "SUMMER", July);
+
+        Assert.Equal(850m, total);
+    }
+
     [Fact]
     public void Calculate_ExchangeRate_ConvertsTheDiscountedTotal()
     {
