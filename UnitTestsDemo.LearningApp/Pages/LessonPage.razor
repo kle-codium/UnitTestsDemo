@@ -1,0 +1,70 @@
+@page "/"
+@page "/{Slug}"
+
+@if (current is null)
+{
+    <PageTitle>Lekcia nenájdená</PageTitle>
+    <h1>Lekcia nenájdená</h1>
+    <p>Vyber lekciu v ľavom paneli.</p>
+    return;
+}
+
+<PageTitle>@current.Title · Unit testy</PageTitle>
+
+<div class="markdown">@((MarkupString)Lessons.ToHtml(current.File))</div>
+
+@if (current.Branch is not null)
+{
+    <section class="assignment">
+        <h2>Zadanie</h2>
+        <p>Kód zadania je vo vetve <code>@current.Branch</code>, riešenie vo vetve <code>solution</code>.</p>
+        <div class="buttons">
+            <a class="button disabled" title="Balíčky na stiahnutie sa zatiaľ negenerujú">Stiahnuť zadanie</a>
+            <a class="button disabled" title="Balíčky na stiahnutie sa zatiaľ negenerujú">Stiahnuť riešenie</a>
+            @if (current.AnswersFile is not null)
+            {
+                <button class="button" @onclick="() => showAnswers = !showAnswers">
+                    @(showAnswers ? "Skryť odpovede" : "Zobraziť odpovede")
+                </button>
+            }
+        </div>
+        @if (showAnswers && current.AnswersFile is not null)
+        {
+            <div class="markdown answers">@((MarkupString)Lessons.ToHtml(current.AnswersFile))</div>
+        }
+    </section>
+}
+
+<nav class="pager">
+    @if (index > 0)
+    {
+        <a href="@Lessons.All[index - 1].Slug">← @Lessons.All[index - 1].Title</a>
+    }
+    <span></span>
+    @if (index < Lessons.All.Length - 1)
+    {
+        <a href="@Lessons.All[index + 1].Slug">@Lessons.All[index + 1].Title →</a>
+    }
+</nav>
+
+@code {
+    [Inject] private NavigationManager Navigation { get; set; } = default!;
+    [Parameter] public string? Slug { get; set; }
+
+    private Lesson? current;
+    private int index;
+    private bool showAnswers;
+
+    protected override void OnParametersSet()
+    {
+        if (Slug is null)
+        {
+            // Open the first lesson under its own URL, so the sidebar highlights it.
+            Navigation.NavigateTo(Lessons.All[0].Slug, replace: true);
+        }
+
+        index = Array.FindIndex(Lessons.All, l => l.Slug == (Slug ?? Lessons.All[0].Slug));
+        current = index >= 0 ? Lessons.All[index] : null;
+        showAnswers = false;
+    }
+}

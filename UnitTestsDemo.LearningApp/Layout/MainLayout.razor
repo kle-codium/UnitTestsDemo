@@ -1,16 +1,43 @@
-﻿@inherits LayoutComponentBase
-<div class="page">
-    <div class="sidebar">
-        <NavMenu />
-    </div>
+@inherits LayoutComponentBase
+@inject NavigationManager Navigation
 
-    <main>
-        <div class="top-row px-4">
-            <a href="https://learn.microsoft.com/aspnet/core/" target="_blank">About</a>
-        </div>
+<div class="workbench">
+    <aside class="sidebar">
+        <div class="sidebar-title">Unit testy</div>
+        <nav>
+            @foreach (var lesson in Lessons.All)
+            {
+                <NavLink class="lesson-link" href="@lesson.Slug">
+                    <span class="icon">@(lesson.Branch is null ? "📖" : "📝")</span>@lesson.Title
+                </NavLink>
+            }
+        </nav>
+    </aside>
 
-        <article class="content px-4">
-            @Body
-        </article>
+    <main class="editor">
+        <div class="tabs"><span class="tab">@(Current?.File ?? "")</span></div>
+        <article class="content">@Body</article>
     </main>
+
+    <footer class="statusbar">
+        @if (Current is not null)
+        {
+            <span>Lekcia @(Array.IndexOf(Lessons.All, Current) + 1) / @Lessons.All.Length</span>
+            @if (Current.Branch is not null)
+            {
+                <span>vetva: @Current.Branch</span>
+            }
+        }
+    </footer>
 </div>
+
+@code {
+    private Lesson? Current
+    {
+        get
+        {
+            var slug = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
+            return Lessons.All.FirstOrDefault(l => l.Slug == slug);
+        }
+    }
+}

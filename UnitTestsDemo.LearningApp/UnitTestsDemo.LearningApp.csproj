@@ -8,8 +8,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="Markdig" Version="1.6.0" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Lessons are the repo's exercise files, embedded so the markdown stays the only copy. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\exercises\*.md" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>
