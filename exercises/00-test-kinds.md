@@ -1,7 +1,5 @@
 # Úvod: druhy testov a prečo samotné unit testy nestačia
 
-Pred cvičeniami si ujasníme dve veci. Obe sú dôležitejšie ako akákoľvek syntax:
-
 1. **Unit testy samy o sebe toho veľa nepovedia.** Sú jedna vrstva dôvery z viacerých, nie riešenie všetkého.
 2. **Unit test je iný ako integračný test.** Nezávisí od vonkajšieho sveta, a preto dá pri rovnakom vstupe vždy rovnaký výsledok.
 
@@ -154,5 +152,3 @@ Jeden druhý nenahrádza. Unit test nehovorí nič o zapojení, integračný tes
 
 1. **Unit testy samy o sebe veľa nepovedia.** Sú jedna vrstva dôvery, nie záruka, že všetko funguje.
 2. **Unit test je iný ako integračný test.** Izolácia od vonkajšieho sveta mu dáva rovnaký výsledok pri rovnakom vstupe, rýchlosť a presnú lokalizáciu chyby. Za to platíme tým, že o zapojení nevie nič.
-
-Teraz cvičenie 1: skús napísať testy pre `OrderService.PlaceOrder` a sleduj, čo všetko nevieš ovládať.
