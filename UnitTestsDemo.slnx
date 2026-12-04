@@ -1,12 +1,5 @@
 <Solution>
   <Folder Name="/Solution Items/">
-    <File Path="exercises/00-test-kinds.md" />
-    <File Path="exercises/00-tools-setup.md" />
-    <File Path="exercises/01-feel-the-pain.md" />
-    <File Path="exercises/02-make-it-testable.md" />
-    <File Path="exercises/03-write-tests.md" />
-    <File Path="exercises/04-spot-the-flaw.md" />
-    <File Path="exercises/05-test-first-bug-fix.md" />
     <File Path="README.md" />
   </Folder>
   <Project Path="UnitTestsDemo.API/UnitTestsDemo.API.csproj" />
