@@ -13,9 +13,9 @@
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.DevServer" Version="10.0.15" PrivateAssets="all" />
   </ItemGroup>
 
-  <!-- Lessons are the repo's exercise files, embedded so the markdown stays the only copy. -->
+  <!-- Lesson texts, embedded into the app. -->
   <ItemGroup>
-    <EmbeddedResource Include="..\exercises\*.md" LogicalName="%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Content\*.md" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 
 </Project>

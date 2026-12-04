@@ -1,4 +1,4 @@
-# Cvičenie 5: Oprava chyby test-first (vetva `after-refactor`)
+# Zadanie: oprava chyby test-first
 
 Cieľ: opraviť chybu tak, aby regresný test najprv zlyhal a po oprave prešiel.
 
@@ -22,4 +22,4 @@ Ak test prejde ešte pred opravou, nereprodukuje skutočnú chybu (alebo ide o i
 
 ## Porovnanie
 
-Vetva `solution` obsahuje jedno riešenie. Každý tiket tam má dva commity: `red` (test zlyhá) a `green` (oprava).
+Riešenie na stiahnutie obsahuje opravy všetkých troch tiketov. Postup krok za krokom je v [histórii vetvy `lesson-06-solved`](https://github.com/kle-codium/UnitTestsDemo/commits/lesson-06-solved): každý tiket má dva commity, `red` (test zlyhá) a `green` (oprava).

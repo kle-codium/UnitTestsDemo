@@ -46,9 +46,9 @@ h1:focus { outline: none; }
     color: var(--muted);
 }
 
-.lesson-link {
+.folder, .file {
     display: block;
-    padding: 4px 16px;
+    padding: 3px 16px;
     color: var(--text);
     text-decoration: none;
     white-space: nowrap;
@@ -56,9 +56,10 @@ h1:focus { outline: none; }
     text-overflow: ellipsis;
 }
 
-.lesson-link:hover { background: #2a2d2e; }
-.lesson-link.active { background: #37373d; outline: 1px solid var(--accent); outline-offset: -1px; }
-.lesson-link .icon { display: inline-block; width: 22px; }
+.folder { margin-top: 6px; font-weight: 600; }
+.file { padding-left: 32px; color: var(--muted); }
+.file:hover { background: #2a2d2e; color: var(--text); }
+.file.active { background: #37373d; color: var(--text); outline: 1px solid var(--accent); outline-offset: -1px; }
 
 .editor {
     display: flex;
@@ -77,9 +78,16 @@ h1:focus { outline: none; }
     height: 35px;
     line-height: 35px;
     padding: 0 16px;
+    border-right: 1px solid var(--sidebar);
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.tab.active {
     background: var(--bg);
     border-top: 1px solid var(--accent);
-    font-size: 13px;
+    color: var(--text);
 }
 
 .content {
@@ -124,7 +132,8 @@ h1:focus { outline: none; }
 }
 
 .button:hover { background: #1188dd; }
-.button.disabled { background: #3a3d41; color: var(--muted); cursor: not-allowed; }
+.button.secondary { background: #3a3d41; color: var(--text); }
+.button.secondary:hover { background: #45494e; }
 .answers { margin-top: 16px; border-top: 1px solid var(--border); }
 
 .pager {

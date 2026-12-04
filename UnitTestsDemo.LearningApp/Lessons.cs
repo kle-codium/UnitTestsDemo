@@ -3,22 +3,47 @@ using Markdig;
 
 namespace UnitTestsDemo.LearningApp;
 
-/// <param name="Branch">Branch the assignment starts from; null for a reading-only lesson.</param>
-/// <param name="AnswersFile">Markdown file shown as the solution, for lessons whose answer is text, not code.</param>
-public record Lesson(string Slug, string Title, string File, string? Branch = null, string? AnswersFile = null);
+/// <summary>
+/// A lesson is a theory page and, optionally, an assignment page. Its texts are Content/{Number}-teoria.md,
+/// Content/{Number}-zadanie.md and Content/{Number}-odpovede.md. The assignment code is on branches
+/// lesson-{Number}-start and lesson-{Number}-solved.
+/// </summary>
+public record Lesson(string Number, string Slug, string Title, bool HasAssignment = true, bool HasAnswers = false)
+{
+    private const string RepoUrl = "https://github.com/kle-codium/UnitTestsDemo";
+
+    public string StartBranch => $"lesson-{Number}-start";
+    public string SolvedBranch => $"lesson-{Number}-solved";
+    public string ZipUrl(string branch) => $"{RepoUrl}/archive/refs/heads/{branch}.zip";
+}
+
+/// <summary>One page of a lesson: its theory or its assignment.</summary>
+public record LessonPart(Lesson Lesson, bool IsAssignment)
+{
+    public string File => $"{Lesson.Number}-{(IsAssignment ? "zadanie" : "teoria")}.md";
+    public string Href => IsAssignment ? $"{Lesson.Slug}/zadanie" : Lesson.Slug;
+}
 
 public static class Lessons
 {
     public static readonly Lesson[] All =
     [
-        new("druhy-testov", "Druhy testov", "00-test-kinds.md"),
-        new("nastroje", "Nástroje", "00-tools-setup.md"),
-        new("skus-to-otestovat", "1. Skús to otestovať", "01-feel-the-pain.md", "start"),
-        new("testovatelny-kod", "2. Sprav kód testovateľným", "02-make-it-testable.md", "start"),
-        new("napis-testy", "3. Napíš unit testy", "03-write-tests.md", "after-refactor"),
-        new("najdi-chybu", "4. Nájdi chybu v testoch", "04-spot-the-flaw.md", "after-refactor", "04-spot-the-flaw-answers.md"),
-        new("test-first", "5. Oprava chyby test-first", "05-test-first-bug-fix.md", "after-refactor"),
+        new("00", "druhy-testov", "Druhy testov", HasAssignment: false),
+        new("01", "prvy-unit-test", "Prvý unit test"),
+        new("02", "preco-sa-to-neda-testovat", "Prečo sa to nedá testovať"),
+        new("03", "testovatelny-navrh", "Testovateľný návrh"),
+        new("04", "testovacie-dvojniky", "Testovacie dvojníky"),
+        new("05", "dobry-a-zly-test", "Dobrý a zlý test", HasAnswers: true),
+        new("06", "test-first", "Oprava chyby test-first"),
     ];
+
+    /// <summary>All pages in reading order, for the sidebar and Back/Next links.</summary>
+    public static readonly LessonPart[] Parts =
+        All.SelectMany(l => l.HasAssignment ? new[] { new LessonPart(l, false), new LessonPart(l, true) } : [new LessonPart(l, false)])
+           .ToArray();
+
+    public static LessonPart? Find(string relativePath) =>
+        Parts.FirstOrDefault(p => p.Href == relativePath.Split('?', '#')[0]);
 
     private static readonly MarkdownPipeline Pipeline = new MarkdownPipelineBuilder().UseAdvancedExtensions().Build();
 

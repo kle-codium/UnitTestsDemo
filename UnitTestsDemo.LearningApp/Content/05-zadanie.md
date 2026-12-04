@@ -1,4 +1,4 @@
-# Cvičenie 4: Nájdi chybu v testoch (vetva `after-refactor`)
+# Zadanie: nájdi chybu v testoch
 
 Cieľ: vedieť posúdiť nesprávny test. Súbor `UnitTestsDemo/Part4_SpotTheFlaw/ReviewTests.cs` obsahuje šesť testov. Všetky prechádzajú, ale každý má nejaký problém.
 
@@ -16,6 +16,5 @@ Cieľ: vedieť posúdiť nesprávny test. Súbor `UnitTestsDemo/Part4_SpotTheFla
 - Nekopíruje test logiku z produkčného kódu?
 - Koľko mockov test potrebuje a prečo?
 
-Odpovede sú vo vetve `solution`.
+Odpovede zobrazíš tlačidlom nižšie.
 
-Pokračuj cvičením 5.

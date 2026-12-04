@@ -1,4 +1,4 @@
-# Cvičenie 1: Skús to otestovať (vetva `start`)
+# Zadanie: skús to otestovať
 
 Cieľ: na vlastnej koži zistiť, prečo sa súčasný kód nedá spoľahlivo unit testovať. Nič zatiaľ nemeníme.
 
@@ -27,4 +27,3 @@ Použi `new OrderService()` a zavolaj `PlaceOrder`. Spusti testy.
 - Čo by sme museli vedieť ovládať zvonku, aby sa testy dali napísať spoľahlivo?
 - Ktorá časť metódy je skutočná biznis logika a ktorá je len prepojenie na vonkajší svet?
 
-Pokračuj cvičením 2.

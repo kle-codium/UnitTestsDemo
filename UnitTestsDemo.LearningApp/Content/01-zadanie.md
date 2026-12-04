@@ -1,4 +1,4 @@
-# Cvičenie 3: Napíš unit testy (vetva `after-refactor`)
+# Zadanie: napíš unit testy
 
 Cieľ: napísať ručne unit testy pre `PricingCalculator.Calculate` podľa opisu pravidiel. Žiadna AI, vlastná hlava.
 
@@ -30,4 +30,3 @@ Konvencie:
 
 Test, ktorý nikdy nezlyhá, nie je užitočný. Skús v `PricingCalculator` zámerne pokaziť kód (napríklad `>= 500` zmeň na `> 500`) a spusti testy. Mal by zlyhať aspoň jeden. Potom kód vráť späť
 
-Pokračuj cvičením 4.

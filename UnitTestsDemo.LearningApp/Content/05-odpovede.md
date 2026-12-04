@@ -1,4 +1,4 @@
-# Cvičenie 4: odpovede (vetva `solution`)
+# Odpovede
 
 Testy sú v `UnitTestsDemo/Part4_SpotTheFlaw/ReviewTests.cs`.
 
@@ -15,7 +15,7 @@ Testy sú v `UnitTestsDemo/Part4_SpotTheFlaw/ReviewTests.cs`.
 
 ## Hra na pokazený kód: čo sa stalo
 
-Namerané na kóde z vetvy `solution`, dnes mimo mesiacov jún až august. Každá zmena v `PricingCalculator` a spustenie len testov zo cvičenia 4:
+Namerané na kóde z riešenia, dnes mimo mesiacov jún až august. Každá zmena v `PricingCalculator` a spustenie len testov z tejto lekcie:
 
 | Zmena kódu | Ktoré testy zlyhali |
 |---|---|

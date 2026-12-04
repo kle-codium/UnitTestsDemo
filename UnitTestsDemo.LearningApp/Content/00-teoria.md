@@ -105,7 +105,7 @@ Je to integračný test. Pri každom spustení sa deje toto:
 - vypíše sa správa, ktorá by išla do Kafky,
 - pri inej mene ako EUR sa volá skutočné externé API s kurzami.
 
-Test funguje a prejde, ale nie je izolovaný. Presne tento test si vyskúšaš v cvičení 1 vo vetve `start`. (Vo vetvách `after-refactor` a `solution` už `OrderService` vyžaduje závislosti v konštruktore, takže tam `new OrderService()` nejde.)
+Test funguje a prejde, ale nie je izolovaný. Presne tento test si vyskúšaš v lekcii 2.
 
 ## 5. Integračný test vs. unit test
 

@@ -1,36 +1,38 @@
 @page "/"
 @page "/{Slug}"
+@page "/{Slug}/{Part}"
 
 @if (current is null)
 {
-    <PageTitle>Lekcia nenájdená</PageTitle>
-    <h1>Lekcia nenájdená</h1>
+    <PageTitle>Stránka nenájdená</PageTitle>
+    <h1>Stránka nenájdená</h1>
     <p>Vyber lekciu v ľavom paneli.</p>
     return;
 }
 
-<PageTitle>@current.Title · Unit testy</PageTitle>
+<PageTitle>@Label(current) · Unit testy</PageTitle>
 
 <div class="markdown">@((MarkupString)Lessons.ToHtml(current.File))</div>
 
-@if (current.Branch is not null)
+@if (current.IsAssignment)
 {
+    var lesson = current.Lesson;
     <section class="assignment">
-        <h2>Zadanie</h2>
-        <p>Kód zadania je vo vetve <code>@current.Branch</code>, riešenie vo vetve <code>solution</code>.</p>
+        <h2>Na stiahnutie</h2>
+        <p>Zadanie je vo vetve <code>@lesson.StartBranch</code>, riešenie vo vetve <code>@lesson.SolvedBranch</code>.</p>
         <div class="buttons">
-            <a class="button disabled" title="Balíčky na stiahnutie sa zatiaľ negenerujú">Stiahnuť zadanie</a>
-            <a class="button disabled" title="Balíčky na stiahnutie sa zatiaľ negenerujú">Stiahnuť riešenie</a>
-            @if (current.AnswersFile is not null)
+            <a class="button" href="@lesson.ZipUrl(lesson.StartBranch)">Stiahnuť zadanie</a>
+            <a class="button secondary" href="@lesson.ZipUrl(lesson.SolvedBranch)">Stiahnuť riešenie</a>
+            @if (lesson.HasAnswers)
             {
-                <button class="button" @onclick="() => showAnswers = !showAnswers">
+                <button class="button secondary" @onclick="() => showAnswers = !showAnswers">
                     @(showAnswers ? "Skryť odpovede" : "Zobraziť odpovede")
                 </button>
             }
         </div>
-        @if (showAnswers && current.AnswersFile is not null)
+        @if (showAnswers)
         {
-            <div class="markdown answers">@((MarkupString)Lessons.ToHtml(current.AnswersFile))</div>
+            <div class="markdown answers">@((MarkupString)Lessons.ToHtml($"{lesson.Number}-odpovede.md"))</div>
         }
     </section>
 }
@@ -38,20 +40,21 @@
 <nav class="pager">
     @if (index > 0)
     {
-        <a href="@Lessons.All[index - 1].Slug">← @Lessons.All[index - 1].Title</a>
+        <a href="@Lessons.Parts[index - 1].Href">← @Label(Lessons.Parts[index - 1])</a>
     }
     <span></span>
-    @if (index < Lessons.All.Length - 1)
+    @if (index < Lessons.Parts.Length - 1)
     {
-        <a href="@Lessons.All[index + 1].Slug">@Lessons.All[index + 1].Title →</a>
+        <a href="@Lessons.Parts[index + 1].Href">@Label(Lessons.Parts[index + 1]) →</a>
     }
 </nav>
 
 @code {
     [Inject] private NavigationManager Navigation { get; set; } = default!;
     [Parameter] public string? Slug { get; set; }
+    [Parameter] public string? Part { get; set; }
 
-    private Lesson? current;
+    private LessonPart? current;
     private int index;
     private bool showAnswers;
 
@@ -59,12 +62,16 @@
     {
         if (Slug is null)
         {
-            // Open the first lesson under its own URL, so the sidebar highlights it.
-            Navigation.NavigateTo(Lessons.All[0].Slug, replace: true);
+            // Open the first page under its own URL, so the sidebar highlights it.
+            Navigation.NavigateTo(Lessons.Parts[0].Href, replace: true);
         }
 
-        index = Array.FindIndex(Lessons.All, l => l.Slug == (Slug ?? Lessons.All[0].Slug));
-        current = index >= 0 ? Lessons.All[index] : null;
+        var path = Slug is null ? Lessons.Parts[0].Href : Part is null ? Slug : $"{Slug}/{Part}";
+        index = Array.FindIndex(Lessons.Parts, p => p.Href == path);
+        current = index >= 0 ? Lessons.Parts[index] : null;
         showAnswers = false;
     }
+
+    private static string Label(LessonPart part) =>
+        part.IsAssignment ? $"{part.Lesson.Title}: zadanie" : part.Lesson.Title;
 }

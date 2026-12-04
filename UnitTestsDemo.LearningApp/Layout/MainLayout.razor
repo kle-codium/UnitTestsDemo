@@ -7,37 +7,42 @@
         <nav>
             @foreach (var lesson in Lessons.All)
             {
-                <NavLink class="lesson-link" href="@lesson.Slug">
-                    <span class="icon">@(lesson.Branch is null ? "📖" : "📝")</span>@lesson.Title
-                </NavLink>
+                <div class="folder">@lesson.Number @lesson.Title</div>
+                @foreach (var part in Lessons.Parts.Where(p => p.Lesson == lesson))
+                {
+                    <NavLink class="file" href="@part.Href" Match="NavLinkMatch.All">@FileName(part)</NavLink>
+                }
             }
         </nav>
     </aside>
 
     <main class="editor">
-        <div class="tabs"><span class="tab">@(Current?.File ?? "")</span></div>
+        <div class="tabs">
+            @if (Current is not null)
+            {
+                @foreach (var part in Lessons.Parts.Where(p => p.Lesson == Current.Lesson))
+                {
+                    <NavLink class="tab" href="@part.Href" Match="NavLinkMatch.All">@FileName(part)</NavLink>
+                }
+            }
+        </div>
         <article class="content">@Body</article>
     </main>
 
     <footer class="statusbar">
         @if (Current is not null)
         {
-            <span>Lekcia @(Array.IndexOf(Lessons.All, Current) + 1) / @Lessons.All.Length</span>
-            @if (Current.Branch is not null)
+            <span>Lekcia @Current.Lesson.Number / @Lessons.All[^1].Number</span>
+            @if (Current.IsAssignment)
             {
-                <span>vetva: @Current.Branch</span>
+                <span>vetva: @Current.Lesson.StartBranch</span>
             }
         }
     </footer>
 </div>
 
 @code {
-    private Lesson? Current
-    {
-        get
-        {
-            var slug = Navigation.ToBaseRelativePath(Navigation.Uri).Split('?', '#')[0];
-            return Lessons.All.FirstOrDefault(l => l.Slug == slug);
-        }
-    }
+    private LessonPart? Current => Lessons.Find(Navigation.ToBaseRelativePath(Navigation.Uri));
+
+    private static string FileName(LessonPart part) => part.IsAssignment ? "zadanie.md" : "teoria.md";
 }

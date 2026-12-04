@@ -1,8 +1,8 @@
-# Cvičenie 2: Sprav kód testovateľným (vetva `start`)
+# Zadanie: sprav kód testovateľným
 
 Cieľ: oddeliť biznis logiku od vonkajšieho sveta tak, aby sa dala testovať rýchlo a bez infraštruktúry. Správanie API sa nemá zmeniť.
 
-Hotové riešenie je vo vetve `after-refactor`. Najprv sa pokús sám, potom porovnaj.
+Najprv sa pokús sám, potom porovnaj s riešením na stiahnutie.
 
 ## Kroky
 
@@ -19,4 +19,3 @@ Hotové riešenie je vo vetve `after-refactor`. Najprv sa pokús sám, potom por
 - Ktorú časť teraz vieme otestovať jedným volaním bez mockov?
 - Koľko závislostí má `OrderService` a čo to hovorí o jeho zodpovednostiach?
 
-Pokračuj vo vetve `after-refactor` cvičením 3.
