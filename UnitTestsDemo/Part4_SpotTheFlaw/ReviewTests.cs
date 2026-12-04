@@ -3,78 +3,70 @@ using UnitTestsDemo.API.Orders;
 
 namespace UnitTestsDemo.Tests.Part4;
 
+// Opravené verzie šiestich testov. Čo bolo na ktorom zlé, je v odpovediach v aplikácii.
 public class PricingReviewTests
 {
     private static OrderLine[] OneLine(decimal unitPrice) => [new("A-1", unitPrice, 1)];
 
+    // Bolo: total < 600. Teraz konkrétna hodnota, takže zachytí aj zlú výšku zľavy.
     [Fact]
-    public void Calculate_LargeOrder_GetsDiscount()
+    public void Calculate_Subtotal600_Applies5PercentDiscount()
     {
         var total = PricingCalculator.Calculate(OneLine(600), null, new DateOnly(2026, 12, 1));
 
-        Assert.True(total < 600);
+        Assert.Equal(570m, total);
     }
 
-    [Fact]
-    public void Calculate_SummerPromo_AppliesPromoDiscount()
-    {
-        var today = DateOnly.FromDateTime(DateTime.Now);
-
-        var total = PricingCalculator.Calculate(OneLine(100), "SUMMER", today);
-
-        if (today.Month is >= 6 and <= 8)
-            Assert.Equal(90m, total);
-        else
-            Assert.Equal(100m, total);
-    }
-
+    // Bolo: DateTime.Now a if v teste. Teraz pevné dátumy, obe vetvy sa overia pri každom spustení.
     [Theory]
-    [InlineData(100)]
-    [InlineData(600)]
-    [InlineData(1200)]
-    public void Calculate_Subtotal_MatchesExpectedFormula(decimal subtotal)
+    [InlineData(7, 90)]
+    [InlineData(12, 100)]
+    public void Calculate_SummerPromo_AppliesOnlyInSummer(int month, decimal expectedTotal)
     {
-        var expected = subtotal >= 1000 ? subtotal * 0.90m : subtotal >= 500 ? subtotal * 0.95m : subtotal;
+        var total = PricingCalculator.Calculate(OneLine(100), "SUMMER", new DateOnly(2026, month, 15));
 
+        Assert.Equal(expectedTotal, total);
+    }
+
+    // Bolo: očakávaná hodnota počítaná tým istým vzorcom ako v kóde. Teraz pevné hodnoty.
+    [Theory]
+    [InlineData(100, 100)]
+    [InlineData(600, 570)]
+    [InlineData(1200, 1080)]
+    public void Calculate_Subtotal_AppliesVolumeDiscount(decimal subtotal, decimal expectedTotal)
+    {
         var total = PricingCalculator.Calculate(OneLine(subtotal), null, new DateOnly(2026, 12, 1));
 
-        Assert.Equal(expected, total);
+        Assert.Equal(expectedTotal, total);
     }
 
+    // Bolo: overenie, že nevznikla výnimka. Teraz overuje výsledok.
     [Fact]
-    public void Calculate_ValidOrder_DoesNotThrow()
+    public void Calculate_SummerPromoInJuly_Returns90()
     {
-        var exception = Record.Exception(() =>
-            PricingCalculator.Calculate(OneLine(100), "SUMMER", new DateOnly(2026, 7, 1)));
+        var total = PricingCalculator.Calculate(OneLine(100), "SUMMER", new DateOnly(2026, 7, 1));
 
-        Assert.Null(exception);
+        Assert.Equal(90m, total);
     }
 
-    [Fact]
-    public void Calculate_Order_ReturnsDecimal()
-    {
-        var total = PricingCalculator.Calculate(OneLine(100), null, new DateOnly(2026, 12, 1));
-
-        Assert.IsType<decimal>(total);
-    }
+    // Test Calculate_Order_ReturnsDecimal je zmazaný: typ výsledku zaručuje kompilátor, test nemohol zlyhať.
 }
 
 public class OrderReviewTests
 {
+    // Bolo: štyri mocky a overenie volaní cez Arg.Any, cena sa nekontrolovala.
+    // Teraz skutočný repozitár v pamäti a overenie výsledku.
     [Fact]
-    public async Task PlaceOrder_EurOrder_CallsAllCollaborators()
+    public async Task PlaceOrder_EurOrder_StoresOrderWithDiscountedTotal()
     {
-        var rates = Substitute.For<IExchangeRateProvider>();
-        var orders = Substitute.For<IOrderRepository>();
-        var log = Substitute.For<IOrderLog>();
-        var publisher = Substitute.For<IOrderPublisher>();
-        var service = new OrderService(rates, orders, log, publisher, TimeProvider.System);
+        var orders = new InMemoryOrderRepository();
+        var service = new OrderService(
+            Substitute.For<IExchangeRateProvider>(), orders, Substitute.For<IOrderLog>(),
+            Substitute.For<IOrderPublisher>(), TimeProvider.System);
 
-        await service.PlaceOrder(new PlaceOrderRequest([new OrderLine("A-1", 500, 1)]));
+        var order = await service.PlaceOrder(new PlaceOrderRequest([new OrderLine("A-1", 500, 1)]));
 
-        orders.Received(1).Add(Arg.Any<Order>());
-        log.Received(1).Append(Arg.Any<Order>());
-        publisher.Received(1).Publish(Arg.Any<Order>());
-        await rates.DidNotReceive().GetRate(Arg.Any<string>());
+        Assert.Equal(475m, order.Total);
+        Assert.Equal(order, orders.Get(order.Id));
     }
 }
