@@ -42,7 +42,21 @@ Príklad z nášho projektu: ak by externé API premenovalo pole `rates`, všetk
 
 **Preto sú unit testy len jedna vrstva. Nenahrádzajú ostatné.**
 
-## 2. Integračný test cez API: volanie z Postmana
+## 2. Čo je unit test
+
+Unit test overuje správanie malého celku kódu (metódy alebo triedy) bez vonkajších závislostí: databázy, API, času, súborov či Kafky. Ak test takú závislosť používa, je to už integračný test.
+
+Dobrý unit test má tieto vlastnosti:
+
+- je to automatizovaný kus kódu, ktorý zavolá testovanú metódu a potom overí predpoklady o logickom správaní tej metódy alebo triedy,
+- je napísaný pomocou frameworku na unit testy (u nás xUnit),
+- dá sa ľahko napísať,
+- beží rýchlo,
+- môže ho opakovane spúšťať ktokoľvek z vývojového tímu.
+
+Posledná vlastnosť je dôvod, prečo musí byť unit test izolovaný od vonkajšieho sveta. Test, ktorý potrebuje internet, konkrétnu databázu alebo je závislý od času, nemôže ktokoľvek spustiť kedykoľvek s rovnakým výsledkom. K tomu sa vrátime nižšie, pri porovnaní s integračným testom.
+
+## 3. Integračný test cez API: volanie z Postmana
 
 Takto by sme to vyskúšali ručne. Pošleme požiadavku na bežiace API a pozrieme sa na odpoveď.
 
@@ -67,7 +81,7 @@ Overili sme, že spolu funguje všetko: smerovanie, JSON, zapojenie závislostí
 
 Slabina: urobil to človek, raz, a nezopakuje sa to samo.
 
-## 3. Ten istý test napísaný v C#
+## 4. Ten istý test napísaný v C#
 
 Vytvoríme inštanciu služby, ktorú volá endpoint, zavoláme ju **so všetkými skutočnými závislosťami** a skontrolujeme výstup. Teraz je test automatický:
 
@@ -93,7 +107,7 @@ Je to integračný test. Pri každom spustení sa deje toto:
 
 Test funguje a prejde, ale nie je izolovaný. Presne tento test si vyskúšaš v cvičení 1 vo vetve `start`. (Vo vetvách `after-refactor` a `solution` už `OrderService` vyžaduje závislosti v konštruktore, takže tam `new OrderService()` nejde.)
 
-## 4. Integračný test vs. unit test
+## 5. Integračný test vs. unit test
 
 ### Prečo môže integračný test zlyhať
 
