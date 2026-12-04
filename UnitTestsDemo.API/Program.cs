@@ -3,7 +3,12 @@ using UnitTestsDemo.API.Orders;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
-builder.Services.AddSingleton<OrderService>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddHttpClient<IExchangeRateProvider, FrankfurterExchangeRateProvider>();
+builder.Services.AddSingleton<IOrderRepository, InMemoryOrderRepository>();
+builder.Services.AddSingleton<IOrderLog, FileOrderLog>();
+builder.Services.AddSingleton<IOrderPublisher, KafkaOrderPublisher>();
+builder.Services.AddScoped<OrderService>();
 
 var app = builder.Build();
 
