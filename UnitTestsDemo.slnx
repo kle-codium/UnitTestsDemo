@@ -11,5 +11,6 @@
     <File Path="README.md" />
   </Folder>
   <Project Path="UnitTestsDemo.API/UnitTestsDemo.API.csproj" />
+  <Project Path="UnitTestsDemo.LearningApp/UnitTestsDemo.LearningApp.csproj" Id="5cdcd38d-f933-48be-8fdd-d6c42ce91375" />
   <Project Path="UnitTestsDemo/UnitTestsDemo.Tests.csproj" />
 </Solution>
