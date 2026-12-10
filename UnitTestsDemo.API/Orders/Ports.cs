@@ -1,6 +1,6 @@
 namespace UnitTestsDemo.API.Orders;
 
-// Hranice voči vonkajšiemu svetu: za týmito rozhraniami je databáza, API, súbor a Kafka.
+// Hranice voči vonkajšiemu svetu: za týmito interfaces je databáza, API, súbor a Kafka.
 
 public interface IExchangeRateProvider
 {
