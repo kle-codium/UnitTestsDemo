@@ -1,12 +1,39 @@
 # UnitTestsDemo
 
-Malé demo API na precvičenie unit testovania. Slúži ako podklad pre workshop o unit testoch: najprv si povieme, aké druhy testov existujú a prečo samotné unit testy nestačia, a potom si na tomto projekte ukážeme, ako sa píšu a čo robia s návrhom kódu.
+Výuková aplikácia o unit testoch. Lekcie sa čítajú v aplikácii, kód k zadaniam je v samostatných vetvách a stiahne sa z aplikácie ako zip.
+
+## Projekty
+
+| Projekt | Obsah |
+|---|---|
+| `UnitTestsDemo.LearningApp` | výuková aplikácia (Blazor WebAssembly): lekcie s teóriou, zadaním a odpoveďami |
+| `UnitTestsDemo.API` | malé demo API, ktoré vypočíta cenu objednávky, na ňom sú postavené zadania |
+| `UnitTestsDemo` | testovací projekt (xUnit v3, NSubstitute) |
+
+## Lekcie
+
+Každá lekcia má teóriu a zadanie. Kód zadania je vo vetve `lesson-NN-start`, riešenie vo vetve `lesson-NN-solved`. Vetvy sú nezávislé, každú lekciu možno robiť samostatne.
+
+| # | Lekcia | Vetvy | Odpovede |
+|---|---|---|---|
+| 00 | Druhy testov | len teória | |
+| 01 | Prvý unit test | `lesson-01-start`, `lesson-01-solved` | |
+| 02 | Prečo sa to nedá testovať | `lesson-02-start`, `lesson-02-solved` | áno |
+| 03 | Testovateľný návrh | `lesson-03-start`, `lesson-03-solved` | áno |
+| 04 | Testovacie náhrady | `lesson-04-start`, `lesson-04-solved` | áno |
+| 05 | Dobrý a zlý test | `lesson-05-start`, `lesson-05-solved` | áno |
+| 06 | Oprava chyby test-first | `lesson-06-start`, `lesson-06-solved` | |
+
+Tlačidlá „Stiahnuť zadanie“ a „Stiahnuť riešenie“ vedú na zip vetvy z GitHubu. Kým je repozitár súkromný, fungujú len pre prihlásených používateľov s prístupom.
+
+## Ako je aplikácia postavená
+
+- Texty lekcií sú v `UnitTestsDemo.LearningApp/Content` ako Markdown: `NN-teoria.md`, `NN-zadanie.md` a `NN-odpovede.md`. Do aplikácie sú vložené ako embedded resources a zobrazené cez Markdig.
+- Zoznam lekcií (číslo, adresa, názov, či má zadanie a odpovede) je v `Lessons.cs`. Novú lekciu pridáš riadkom v `Lessons.All` a súbormi v `Content`.
 
 ## Doména: cena objednávky
 
 API prijme objednávku, vypočíta jej cenu, uloží ju a pošle správu o novej objednávke.
-
-Pravidlá výpočtu ceny:
 
 - cena = súčet `unitPrice × quantity` za všetky riadky (v EUR)
 - zľava 5 % pri medzisúčte od 500 EUR, zľava 10 % od 1000 EUR
@@ -14,63 +41,6 @@ Pravidlá výpočtu ceny:
 - ak je objednávka v inej mene ako EUR, cena sa prepočíta aktuálnym kurzom z externého API ([frankfurter.dev](https://frankfurter.dev))
 - výsledok sa zaokrúhli na 2 desatinné miesta
 
-## Endpointy
+## Pôvodné vetvy
 
-| Metóda | Cesta | Popis |
-|---|---|---|
-| `POST` | `/orders` | vytvorí objednávku a vráti ju s vypočítanou cenou |
-| `GET` | `/orders/{id}` | vráti uloženú objednávku, alebo 404 |
-
-Ukážkové požiadavky sú v [UnitTestsDemo.API.http](UnitTestsDemo.API/UnitTestsDemo.API.http).
-
-## Štruktúra
-
-Štruktúra a rozhrania nižšie platia pre vetvy `after-refactor` a `solution`. Vo vetve `start` je všetka logika v jednej triede `Orders/OrderService.cs`. `PricingCalculator` ani rozhrania tam ešte neexistujú, vzniknú v cvičení 2.
-
-```
-UnitTestsDemo.API/
-  Program.cs                 endpointy a registrácia služieb
-  Orders/
-    PricingCalculator.cs     čistá biznis logika (cena, zľavy, promo, kurz)
-    OrderService.cs          zloženie krokov: kurz, výpočet, uloženie, log, správa
-    Ports.cs                 rozhrania na vonkajší svet
-    Adapters.cs              ich implementácie
-    Models.cs                požiadavka, objednávka, riadok
-UnitTestsDemo/
-  UnitTestsDemo.Tests.csproj testovací projekt (xUnit v3, NSubstitute)
-```
-
-Vonkajší svet je za rozhraniami v `Ports.cs`:
-
-| Rozhranie | Čo zastupuje |
-|---|---|
-| `IExchangeRateProvider` | externé API s kurzami |
-| `IOrderRepository` | databáza (v demo iba slovník v pamäti) |
-| `IOrderLog` | zápis do súboru `orders.log` |
-| `IOrderPublisher` | správa do Kafky (v demo iba výpis do konzoly) |
-
-Čas sa berie z `TimeProvider`.
-
-## Vetvy
-
-| Vetva | Obsah |
-|---|---|
-| `start` | pôvodný, úmyselne netestovateľný kód: všetko v jednej metóde `OrderService.PlaceOrder` |
-| `after-refactor` | biznis logika vytiahnutá do `PricingCalculator`, závislosti za rozhraniami, správanie rovnaké |
-| `solution` | hotové testy a opravy chýb po jednotlivých krokoch (história commitov je súčasť riešenia) |
-
-## Cvičenia
-
-Zadania sú v priečinku [exercises](exercises). Robia sa postupne, každé na vetve, kde je potrebný kód.
-
-| # | Cvičenie | Vetva |
-|---|---|---|
-| 0 | [Úvod: druhy testov](exercises/00-test-kinds.md) | bez kódu, čítanie pred cvičeniami |
-| 0 | [Nástroje a inštalácia](exercises/00-tools-setup.md) | bez kódu, čo si nainštalovať a načo sú balíky |
-| 1 | [Skús to otestovať](exercises/01-feel-the-pain.md) | `start` |
-| 2 | [Sprav kód testovateľným](exercises/02-make-it-testable.md) | `start` |
-| 3 | [Napíš unit testy](exercises/03-write-tests.md) | `after-refactor` |
-| 4 | [Nájdi chybu v testoch](exercises/04-spot-the-flaw.md) | `after-refactor` |
-| 5 | [Oprava chyby test-first](exercises/05-test-first-bug-fix.md) | `after-refactor` |
-
-Vetva `solution` ukazuje riešenia a obsahuje odpovede ku cvičeniu 4.
+Vetvy `start`, `after-refactor` a `solution` sú pôvodná verzia workshopu so zadaniami v priečinku `exercises`. Ich obsah prešiel do aplikácie a lekcií.
