@@ -1,10 +1,10 @@
-# Testovacie dvojníky
+# Testovacie náhrady
 
 V lekcii 3 sme z `InvoiceReminder` urobili triedu, ktorá dostane databázu, e-mail, log a čas v konštruktore. Pravidlo s 14 dňami vieme testovať priamo. Ako ale otestovať samotnú triedu, keď potrebuje štyri závislosti?
 
-V teste jej namiesto skutočných závislostí odovzdáme **dvojníkov**: objekty, ktoré sa tvária ako databáza alebo e-mail, ale sú pod úplnou kontrolou testu. Názov je z filmu, kde kaskadér zastúpi herca v nebezpečnej scéne.
+V teste jej namiesto skutočných závislostí odovzdáme **testovacie náhrady**: objekty, ktoré sa tvária ako databáza alebo e-mail, ale sú pod úplnou kontrolou testu. V angličtine sa volajú *test doubles*.
 
-## 1. Druhy dvojníkov
+## 1. Druhy náhrad
 
 | Druh | Čo robí | Kedy | Príklad |
 |---|---|---|---|
@@ -16,10 +16,10 @@ Najdôležitejšie pravidlo z tabuľky: **stub vracia, mock overujeme.** Stub ni
 
 ## 2. NSubstitute
 
-NSubstitute vytvorí dvojníka pre rozhranie. Ten istý objekt môže slúžiť ako stub aj ako mock, rozhoduje to, ako ho v teste použijeme:
+NSubstitute vytvorí náhradu pre rozhranie. Ten istý objekt môže slúžiť ako stub aj ako mock, rozhoduje to, ako ho v teste použijeme:
 
 ```csharp
-// vytvorenie dvojníka
+// vytvorenie náhrady
 var mailer = Substitute.For<IMailer>();
 
 // stub: čo má vrátiť
@@ -32,7 +32,7 @@ mailer.Received(1).Send("zakaznik@firma.sk", "Pripomienka");
 mailer.DidNotReceive().Send(Arg.Any<string>(), Arg.Any<string>());
 ```
 
-Dvojníka možno vytvoriť len pre **rozhrania a virtuálne členy**. Aj preto sme v lekcii 3 schovali vonkajší svet za rozhrania.
+Náhradu možno vytvoriť len pre **rozhrania a virtuálne členy**. Aj preto sme v lekcii 3 schovali vonkajší svet za rozhrania.
 
 ## 3. Čas: `FakeTimeProvider`
 
@@ -87,18 +87,18 @@ public class InvoiceReminderTests
 
 Všimni si:
 
-- Závislosti sa vytvoria v poliach a trieda v konštruktore testu. xUnit vytvára novú inštanciu pre každý test, takže každý test dostane čerstvých dvojníkov.
+- Závislosti sa vytvoria v poliach a trieda v konštruktore testu. xUnit vytvára novú inštanciu pre každý test, takže každý test dostane čerstvé náhrady.
 - `_invoices` je **stub**: len vracia dáta, neoverujeme ho.
 - `_mailer` je **mock**: poslanie e-mailu je výstup, ktorý nás zaujíma.
 - `_time` je **fake**: dnes je 1. decembra, vždy.
 - Hranice pravidla (14 a 15 dní) tu netestujeme. Tie sú už pokryté testami `ReminderRules`. Test triedy overuje, že kroky sú správne zapojené.
 
-## 5. Kedy dvojníka nepoužiť
+## 5. Kedy náhradu nepoužiť
 
-- **Čistú logiku testuj priamo.** `ReminderRules` žiadnych dvojníkov nepotrebuje.
+- **Čistú logiku testuj priamo.** `ReminderRules` žiadne náhrady nepotrebuje.
 - **Jednoduchá skutočná implementácia je často lepšia ako mock.** Repozitár v pamäti sa správa ako skutočný: čo do neho uložíš, to z neho vyberieš. Mock vráti len to, čo mu povieš.
 - **Over výsledok, nie postup.** Test, ktorý overuje len to, že sa zavolali metódy, sa rozbije pri každom refaktoringu, aj keď sa správanie nezmení. Volania over len tam, kde je volanie samo výsledkom (e-mail, správa, zápis).
-- **Veľa dvojníkov je varovanie.** Ak test potrebuje päť a viac mockov, trieda robí príliš veľa vecí.
+- **Veľa náhrad je varovanie.** Ak test potrebuje päť a viac mockov, trieda robí príliš veľa vecí.
 
 K posledným dvom bodom sa vrátime v lekcii 5.
 
@@ -106,7 +106,7 @@ K posledným dvom bodom sa vrátime v lekcii 5.
 
 | Balík | Čo robí |
 |---|---|
-| `NSubstitute` | knižnica na dvojníkov (stuby a mocky) |
+| `NSubstitute` | knižnica na testovacie náhrady (stuby a mocky) |
 | `NSubstitute.Analyzers.CSharp` | upozorní, keď sa NSubstitute použije nesprávne |
 | `Microsoft.Extensions.TimeProvider.Testing` | `FakeTimeProvider`: hodiny, ktoré v teste nastavíme |
 

@@ -1,6 +1,6 @@
-# Zadanie: otestuj OrderService s dvojníkmi
+# Zadanie: otestuj OrderService s testovacími náhradami
 
-Cieľ: otestovať triedu, ktorá potrebuje závislosti, a pri každej závislosti sa rozhodnúť, aký dvojník je správny.
+Cieľ: otestovať triedu, ktorá potrebuje závislosti, a pri každej závislosti sa rozhodnúť, aká náhrada je správna.
 
 V kóde zadania je `OrderService` už refaktorovaný (ako po lekcii 3). Výpočet ceny je v `PricingCalculator`, vonkajší svet za rozhraniami v `Ports.cs` a ich implementácie v `Adapters.cs`. `OrderService` dostane v konštruktore päť závislostí:
 
@@ -17,7 +17,7 @@ public class OrderService(
 
 Pre každú závislosť si odpovedz: je to pre `PlaceOrder` vstup, výstup, alebo oboje? Podľa toho vyber stub, mock alebo fake.
 
-| Závislosť | Vstup alebo výstup? | Dvojník |
+| Závislosť | Vstup alebo výstup? | Náhrada |
 |---|---|---|
 | `IExchangeRateProvider` | | |
 | `IOrderRepository` | | |

@@ -32,7 +32,7 @@ public static class Lessons
         new("01", "prvy-unit-test", "Prvý unit test"),
         new("02", "preco-sa-to-neda-testovat", "Prečo sa to nedá testovať"),
         new("03", "testovatelny-navrh", "Testovateľný návrh"),
-        new("04", "testovacie-dvojniky", "Testovacie dvojníky"),
+        new("04", "testovacie-nahrady", "Testovacie náhrady"),
         new("05", "dobry-a-zly-test", "Dobrý a zlý test", HasAnswers: true),
         new("06", "test-first", "Oprava chyby test-first"),
     ];
