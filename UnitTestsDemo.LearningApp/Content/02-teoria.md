@@ -1,6 +1,7 @@
 # Prečo sa to nedá testovať
 
-V lekcii 1 sme testovali čistú funkciu: všetko dostala ako parameter a všetko vrátila. Väčšina skutočného kódu taká nie je. Číta čas, volá API, zapisuje do databázy a posiela správy, a to všetko v jednej metóde.
+V lekcii 1 sme testovali čistú funkciu: všetky vstupy dostala ako parameter a výsledok vrátila.
+Väčšina reálneho kódu taká nie je - DateTime.Now, API volania, zápisy do DB, atď.
 
 V tejto lekcii sa naučíme takýto kód **rozpoznať** a pomenovať, čo presne bráni jeho testovaniu. Ako ho opraviť, ukážeme v lekcii 3.
 
@@ -80,17 +81,12 @@ Toto je spoločná príčina skrytých vstupov aj výstupov: metóda si svet oko
 
 ## 6. Nie je to len problém testov
 
-Rovnaké vlastnosti robia kód ťažko pochopiteľným a meniteľným:
-
-- pravidlo s 14 dňami nevidno na prvý pohľad, je ukryté medzi databázou a e-mailom,
-- nedá sa použiť inde (napríklad zobraziť v aplikácii, ktoré faktúry sú po termíne) bez toho, aby sa poslali e-maily,
-- každá zmena pravidla znamená zasahovať do metódy, ktorá posiela e-maily.
-
-Preto platí: **kód, ktorý sa ťažko testuje, je zvyčajne aj zle navrhnutý.** Test je len prvý, kto si to všimne.
+Rovnaké vlastnosti robia kód ťaťšie pochopiteľným a meniteľným,
+preto platí: **kód, ktorý sa ťažko testuje, je zvyčajne sám o sebe zle navrhnutý.** Test je len prvý, kto si to všimne.
 
 ## 7. Kam smerujeme
 
-Ak by pravidlo dostalo všetko ako vstup, bola by z neho čistá funkcia ako v lekcii 1:
+Ak by pravidlo pre pripomienku dostalo všetko ako vstup, bola by z neho čistá funkcia ako v lekcii 1:
 
 ```csharp
 public static bool NeedsReminder(Invoice invoice, DateTime today) =>

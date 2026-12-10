@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "learning-app",
+      "runtimeExecutable": "dotnet",
+      "runtimeArgs": ["run", "--project", "UnitTestsDemo.LearningApp", "--no-launch-profile", "--urls", "http://localhost:5299"],
+      "port": 5299
+    }
+  ]
+}

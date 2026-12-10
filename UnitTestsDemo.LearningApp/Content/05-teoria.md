@@ -11,8 +11,6 @@ V tejto lekcii sa naučíme test posúdiť. Príklady sú opäť na pripomienkac
 3. **Byť rýchly a dávať vždy rovnaký výsledok.** Test, ktorý občas zlyhá bez zmeny kódu, prestaneme púšťať.
 4. **Dať sa ľahko prečítať.** Keď zlyhá, musíme rýchlo pochopiť, čo overuje.
 
-(Podrobne to rozoberá Vladimir Khorikov v knihe *Unit Testing Principles, Practices, and Patterns*.)
-
 Väčšina zlých testov porušuje prvý alebo druhý bod.
 
 ## 2. Test, ktorý nezlyhá, keď by mal

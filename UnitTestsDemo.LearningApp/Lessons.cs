@@ -30,9 +30,9 @@ public static class Lessons
     [
         new("00", "druhy-testov", "Druhy testov", HasAssignment: false),
         new("01", "prvy-unit-test", "Prvý unit test"),
-        new("02", "preco-sa-to-neda-testovat", "Prečo sa to nedá testovať"),
-        new("03", "testovatelny-navrh", "Testovateľný návrh"),
-        new("04", "testovacie-nahrady", "Testovacie náhrady"),
+        new("02", "preco-sa-to-neda-testovat", "Prečo sa to nedá testovať", HasAnswers: true),
+        new("03", "testovatelny-navrh", "Testovateľný návrh", HasAnswers: true),
+        new("04", "testovacie-nahrady", "Testovacie náhrady", HasAnswers: true),
         new("05", "dobry-a-zly-test", "Dobrý a zlý test", HasAnswers: true),
         new("06", "test-first", "Oprava chyby test-first"),
     ];

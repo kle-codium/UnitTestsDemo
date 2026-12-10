@@ -1,8 +1,9 @@
 # Prvý unit test
 
-Začíname najjednoduchším prípadom: **čistou funkciou**. Je to kód, ktorý dostane vstup a vráti výstup. Nečíta čas, nevolá API, nezapisuje do databázy ani do súboru. Pri rovnakom vstupe vráti vždy rovnaký výsledok, a preto sa testuje najľahšie.
+Začíname najjednoduchším prípadom: **čistou funkciou**. Je to kód, ktorý dostane vstup a vráti výstup.
+Nečíta čas, nevolá API, nezapisuje do databázy ani do súboru. Pri rovnakom vstupe vráti vždy rovnaký výsledok, a preto sa testuje najľahšie.
 
-V našom projekte je taká funkcia `PricingCalculator.Calculate`. Dostane riadky objednávky, promo kód, dnešný dátum a kurz a vráti cenu:
+V našom projekte je taká funkcia `PricingCalculator.Calculate`. Dostane riadky objednávky, promo kód, dnešný dátum, kurz a vráti cenu:
 
 ```csharp
 public static decimal Calculate(
@@ -32,9 +33,10 @@ public void Calculate_Subtotal500_Applies5PercentDiscount()
 
 - **Arrange** pripraví všetko, čo test potrebuje: vstupné dáta, prípadne náhrady závislostí (tie prídu v lekcii 4).
 - **Act** je jedno volanie testovanej metódy. Ak ich je viac, test pravdepodobne overuje viac vecí naraz.
-- **Assert** overí výsledok. Očakávaná hodnota je **konkrétne číslo**, nie vzorec. Keby sme ju počítali tým istým vzorcom ako kód, test by bol nesprávny presne vtedy, keď je nesprávny kód.
+- **Assert** overí výsledok. Očakávaná hodnota je **konkrétne číslo**, nie vzorec.
+(Odkiaľ by sme získali očakavaný výsledok dynamicky? Z našej testovanej metódy nemôžme, lebo ju testujeme :))
 
-Komentáre `// Arrange` a podobne nie sú povinné. Stačí oddeliť časti prázdnym riadkom.
+Komentáre `// Arrange` a podobne nie sú povinné. Pri väčších testoch zlepšujú prehľadnosť.
 
 ## 2. Názov testu
 
@@ -52,7 +54,7 @@ Keď test zlyhá, prvé, čo uvidíš, je jeho názov. Mal by povedať, čo je z
 
 **`[Fact]`** je test bez parametrov, jeden prípad.
 
-**`[Theory]`** s **`[InlineData]`** je ten istý test pre viac vstupov. Hodí sa na hranice pravidiel:
+**`[Theory]`** s **`[InlineData]`** je ten istý test pre viac vstupov. Hodí sa na test hraničných hodnôt:
 
 ```csharp
 [Theory]
@@ -92,7 +94,7 @@ Jeden test overuje **jedno správanie**. Môže mať viac `Assert` riadkov, ak s
 
 Vo Visual Studiu otvor **Test Explorer** (menu Test > Test Explorer) a spusti všetky testy alebo len vybrané. Zelená znamená, že test prešiel, červená, že zlyhal. Pri zlyhaní ukáže očakávanú a skutočnú hodnotu.
 
-Spúšťaj ich často, nielen na konci. Celá sada unit testov má bežať za pár sekúnd.
+Spúšťaj ich často. Kompulzívne. A hlavne pred commitom. Celá sada unit testov má zbehnúť za pár sekúnd.
 
 ## 6. Balíky
 
@@ -113,4 +115,4 @@ Viac v dokumentácii: [Začíname s xUnit v3](https://xunit.net/docs/getting-sta
 1. Test má tri časti: priprav, zavolaj, over.
 2. Očakávaná hodnota je konkrétne číslo, nie vzorec.
 3. Názov testu hovorí, čo sa pokazilo.
-4. `[Theory]` je na viac vstupov toho istého pravidla, najmä na hranice.
+4. `[Theory]` je na viac vstupov toho istého pravidla, najmä na test hraničných hodnôt.

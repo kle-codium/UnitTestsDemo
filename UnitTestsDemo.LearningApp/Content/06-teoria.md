@@ -72,13 +72,7 @@ Je to dôležitá informácia, nie chyba postupu. Znamená jedno z dvoch:
 
 V oboch prípadoch je dobré, že sme to zistili **pred** zmenou kódu, a nie po nej.
 
-## 5. Commity red a green
-
-Ak test a opravu commitneš zvlášť, história ukazuje celý postup: najprv commit s testom, ktorý zlyhá (red), potom commit s opravou (green). Kto si zmenu prezerá, vidí, že test chybu naozaj zachytil.
-
-Takto je spravené aj riešenie k zadaniu tejto lekcie.
-
-## 6. Ďalší krok: TDD
+## 5. Ďalší krok: TDD
 
 Rovnaký postup sa dá použiť aj pri **novej funkcionalite**. Volá sa **test-driven development (TDD)** a opakuje sa v krátkom cykle:
 

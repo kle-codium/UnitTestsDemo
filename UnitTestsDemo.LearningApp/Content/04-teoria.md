@@ -10,13 +10,12 @@ V teste jej namiesto skutočných závislostí odovzdáme **testovacie náhrady*
 |---|---|---|---|
 | **Stub** | vráti pripravené dáta | závislosť je **vstup** pre kód | repozitár vráti zoznam faktúr |
 | **Mock** | zaznamená volania, test ich potom overí | závislosť je **výstup** kódu | overíme, že sa poslal e-mail |
-| **Fake** | jednoduchá, ale funkčná implementácia | skutočná je pomalá alebo vonkajšia | repozitár v pamäti, `FakeTimeProvider` |
 
 Najdôležitejšie pravidlo z tabuľky: **stub vracia, mock overujeme.** Stub nikdy neoverujeme volaním. Ak repozitár vráti faktúry a test overí, že sa zavolalo `GetUnpaid()`, testuje to, ako je kód napísaný, nie čo robí. Že sa faktúry načítali, dokazuje výsledok: odišiel e-mail.
 
 ## 2. NSubstitute
 
-NSubstitute vytvorí náhradu pre rozhranie. Ten istý objekt môže slúžiť ako stub aj ako mock, rozhoduje to, ako ho v teste použijeme:
+NSubstitute vytvorí náhradu pre interface. Ten istý objekt môže slúžiť ako stub aj ako mock, rozhoduje to, ako ho v teste použijeme:
 
 ```csharp
 // vytvorenie náhrady
@@ -32,11 +31,11 @@ mailer.Received(1).Send("zakaznik@firma.sk", "Pripomienka");
 mailer.DidNotReceive().Send(Arg.Any<string>(), Arg.Any<string>());
 ```
 
-Náhradu možno vytvoriť len pre **rozhrania a virtuálne členy**. Aj preto sme v lekcii 3 schovali vonkajší svet za rozhrania.
+Náhradu možno vytvoriť len pre **interfaces a virtuálne členy**. Aj preto sme v lekcii 3 schovali vonkajší svet za interfaces.
 
 ## 3. Čas: `FakeTimeProvider`
 
-Na čas netreba NSubstitute. Balík `Microsoft.Extensions.TimeProvider.Testing` má hotový fake:
+Na čas netreba NSubstitute. Balík `Microsoft.Extensions.TimeProvider.Testing` má hotovú náhradu hodín, `FakeTimeProvider`:
 
 ```csharp
 var time = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpan.Zero));
@@ -44,6 +43,26 @@ var time = new FakeTimeProvider(new DateTimeOffset(2026, 12, 1, 8, 0, 0, TimeSpa
 time.SetUtcNow(new DateTimeOffset(2027, 7, 15, 8, 0, 0, TimeSpan.Zero)); // presun na iný dátum
 time.Advance(TimeSpan.FromDays(1));                                     // posun o deň
 ```
+
+`TimeProvider` nevracia `DateTime`, ale `DateTimeOffset`, teda čas spolu s posunom voči UTC:
+
+- `GetUtcNow()` vráti aktuálny čas v UTC,
+- `GetLocalNow()` vráti aktuálny čas v lokálnej časovej zóne.
+
+`FakeTimeProvider` má predvolene časovú zónu UTC, takže v teste obe metódy vrátia rovnaký čas.
+
+Pre použitie DateTime namiesto DateTimeOffset - namiesto písania `time.GetUtcNow().UtcDateTime` - sa oplatí vytvoriť extension metódy:
+
+```csharp
+public static class TimeProviderExtensions
+{
+    public static DateTime Now(this TimeProvider time) => time.GetLocalNow().DateTime;
+
+    public static DateTime UtcNow(this TimeProvider time) => time.GetUtcNow().UtcDateTime;
+}
+```
+
+V kóde potom stačí `time.Now()` alebo `time.UtcNow()`.
 
 ## 4. Celý test
 
@@ -87,10 +106,10 @@ public class InvoiceReminderTests
 
 Všimni si:
 
-- Závislosti sa vytvoria v poliach a trieda v konštruktore testu. xUnit vytvára novú inštanciu pre každý test, takže každý test dostane čerstvé náhrady.
+- Závislosti sa vytvoria v poliach a v konštruktore testu. xUnit vytvára novú inštanciu pre každý test, takže každý test dostane čerstvé náhrady.
 - `_invoices` je **stub**: len vracia dáta, neoverujeme ho.
 - `_mailer` je **mock**: poslanie e-mailu je výstup, ktorý nás zaujíma.
-- `_time` je **fake**: dnes je 1. decembra, vždy.
+- `_time` je tiež **stub**: vracia čas, ktorý sme nastavili. Dnes je 1. decembra, vždy.
 - Hranice pravidla (14 a 15 dní) tu netestujeme. Tie sú už pokryté testami `ReminderRules`. Test triedy overuje, že kroky sú správne zapojené.
 
 ## 5. Kedy náhradu nepoužiť
@@ -112,7 +131,7 @@ K posledným dvom bodom sa vrátime v lekcii 5.
 
 ## Čo si odniesť
 
-1. **Stub** vracia dáta (vstup), **mock** overujeme (výstup), **fake** je jednoduchá funkčná náhrada.
+1. **Stub** vracia dáta (vstup), **mock** overujeme (výstup).
 2. Stub nikdy neoverujeme volaním.
 3. Na čas použi `FakeTimeProvider`.
 4. Pravidlá testuj priamo, triedu so závislosťami len na správne zapojenie krokov.

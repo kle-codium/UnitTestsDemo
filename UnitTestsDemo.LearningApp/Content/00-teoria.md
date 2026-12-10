@@ -1,7 +1,7 @@
 # Úvod: druhy testov a prečo samotné unit testy nestačia
 
-1. **Unit testy samy o sebe toho veľa nepovedia.** Sú jedna vrstva dôvery z viacerých, nie riešenie všetkého.
-2. **Unit test je iný ako integračný test.** Nezávisí od vonkajšieho sveta, a preto dá pri rovnakom vstupe vždy rovnaký výsledok.
+1. **Unit testy samy o sebe toho veľa nepovedia.** Sú len jedna vrstva dôvery v systém z viacerých.
+2. **Unit test != integračný test.** Unit test je nezávislý od vonkajšieho sveta, a preto vždu vráti rovnaký výsledok pri rovnakom vstupe.
 
 Všetko nižšie ukazujeme na rovnakej funkcii: vytvorenie objednávky (`POST /orders`).
 
@@ -14,9 +14,6 @@ Všetko nižšie ukazujeme na rovnakej funkcii: vytvorenie objednávky (`POST /o
 | **End-to-end test** | celý systém tak, ako ho používa používateľ (UI alebo verejné API v nasadenom prostredí) | všetko | pomalé |
 | **Manuálne testovanie** | človek aplikáciu vyskúša | všetko | pomalé, ťažko opakovateľné |
 
-(Existujú aj ďalšie druhy, napríklad záťažové alebo bezpečnostné testy. Tu nás zaujímajú tieto.)
-
-Vrstvy sa často kreslia ako pyramída. Hovorí, koľko ktorých testov typicky chceme, nie že spodná vrstva stačí:
 
 ```
           /\
@@ -32,29 +29,31 @@ Vrstvy sa často kreslia ako pyramída. Hovorí, koľko ktorých testov typicky 
 
 Unit testy hovoria len to, že **naša logika** pri danom vstupe vráti správny výsledok. Nepovedia:
 
-- že API vráti správny stavový kód a tvar JSON,
-- že všetko je správne zaregistrované a zapojené,
-- že externé API s kurzami stále vracia dáta v tvare, aký čakáme,
-- že databáza, procedúra alebo súbor fungujú tak, ako predpokladáme,
+- že reálne API vráti správny stavový kód a tvar JSON,
+- že DI je spravne nakonfigurované,
+- že databáza je dostupná, storku nikto nezmenil alebo nejaký súbor na disku existuje
 - že všetky časti spolu naozaj fungujú.
 
-Príklad z nášho projektu: ak by externé API premenovalo pole `rates`, všetky unit testy `PricingCalculator` by naďalej prechádzali, ale `POST /orders` v mene USD by vracal chybu 500.
+Príklad z nášho projektu: ak by externé API premenovalo pole `rates`, všetky unit testy `PricingCalculator` by naďalej prechádzali, ale `POST /orders` by vracal chybu 500.
 
 **Preto sú unit testy len jedna vrstva. Nenahrádzajú ostatné.**
 
 ## 2. Čo je unit test
 
-Unit test overuje správanie malého celku kódu (metódy alebo triedy) bez vonkajších závislostí: databázy, API, času, súborov či Kafky. Ak test takú závislosť používa, je to už integračný test.
+Unit test overuje správanie malého celku kódu (metódy alebo triedy) bez vonkajších závislostí: databázy, API, času, súborov.
+Ak test takú závislosť používa, je to už integračný test.
 
 Dobrý unit test má tieto vlastnosti:
 
-- je to automatizovaný kus kódu, ktorý zavolá testovanú metódu a potom overí predpoklady o logickom správaní tej metódy alebo triedy,
-- je napísaný pomocou frameworku na unit testy (u nás xUnit),
+- je to automatizovaný kus kódu, ktorý zavolá testovanú metódu a potom overí predpoklady o logickom správaní metódy,
+- je napísaný pomocou frameworku na unit testy (xUnit),
 - dá sa ľahko napísať,
 - beží rýchlo,
-- môže ho opakovane spúšťať ktokoľvek z vývojového tímu.
+- môže ho opakovane spúšťať ktokoľvek/kedykoľvek/do nekonečna.
 
-Posledná vlastnosť je dôvod, prečo musí byť unit test izolovaný od vonkajšieho sveta. Test, ktorý potrebuje internet, konkrétnu databázu alebo je závislý od času, nemôže ktokoľvek spustiť kedykoľvek s rovnakým výsledkom. K tomu sa vrátime nižšie, pri porovnaní s integračným testom.
+Posledná vlastnosť je dôvod, prečo musí byť unit test izolovaný od vonkajšieho sveta.
+Test, ktorý potrebuje internet, konkrétnu databázu alebo je závislý od času,
+nemôže ktokoľvek spustiť kedykoľvek s rovnakým výsledkom. K tomu sa vrátime nižšie, pri porovnaní s integračným testom.
 
 ## 3. Integračný test cez API: volanie z Postmana
 
@@ -64,7 +63,7 @@ Takto by sme to vyskúšali ručne. Pošleme požiadavku na bežiace API a pozri
  Postman --POST /orders--> API --> OrderService --+--> externé API s kurzami
     ^                                  |          +--> databáza
     |                                  |          +--> súbor orders.log
-    +------ 201 Created <--------------+          +--> Kafka
+    +------ 201 Created <--------------+          
 ```
 
 Požiadavka a odpoveď:
@@ -102,7 +101,6 @@ Je to integračný test. Pri každom spustení sa deje toto:
 
 - číta sa skutočný čas (`DateTime.Now`),
 - zapisuje sa skutočný súbor `orders.log`,
-- vypíše sa správa, ktorá by išla do Kafky,
 - pri inej mene ako EUR sa volá skutočné externé API s kurzami.
 
 Test funguje a prejde, ale nie je izolovaný. Presne tento test si vyskúšaš v lekcii 2.

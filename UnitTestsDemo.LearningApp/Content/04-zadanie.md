@@ -2,7 +2,7 @@
 
 Cieľ: otestovať triedu, ktorá potrebuje závislosti, a pri každej závislosti sa rozhodnúť, aká náhrada je správna.
 
-V kóde zadania je `OrderService` už refaktorovaný (ako po lekcii 3). Výpočet ceny je v `PricingCalculator`, vonkajší svet za rozhraniami v `Ports.cs` a ich implementácie v `Adapters.cs`. `OrderService` dostane v konštruktore päť závislostí:
+V kóde zadania je `OrderService` už refaktorovaný (ako po lekcii 3). Výpočet ceny je v `PricingCalculator`, vonkajší svet za interfaces v `Ports.cs` a ich implementácie v `Adapters.cs`. `OrderService` dostane v konštruktore päť závislostí:
 
 ```csharp
 public class OrderService(
@@ -15,7 +15,7 @@ public class OrderService(
 
 ## 1. Rozhodni sa, skôr než začneš písať
 
-Pre každú závislosť si odpovedz: je to pre `PlaceOrder` vstup, výstup, alebo oboje? Podľa toho vyber stub, mock alebo fake.
+Pre každú závislosť si odpovedz: je to pre `PlaceOrder` vstup, výstup, alebo oboje? Podľa toho vyber stub, mock, alebo skutočnú implementáciu.
 
 | Závislosť | Vstup alebo výstup? | Náhrada |
 |---|---|---|
