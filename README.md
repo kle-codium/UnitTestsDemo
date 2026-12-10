@@ -1,13 +1,11 @@
 # UnitTestsDemo: lekcia 03, Testovateľný návrh
 
-Kód k lekcii **03 Testovateľný návrh** z výukovej aplikácie o unit testoch. Teória a zadanie sú v aplikácii, nie v tomto repozitári (vetva `webapp`).
-
-Lekcia má dve vetvy:
+Kód k lekcii **03 Testovateľný návrh** z výukovej aplikácie o unit testoch. Teória, zadanie a odpovede sú v aplikácii (vetva `webapp`), nie v tejto vetve.
 
 | Vetva | Obsah |
 |---|---|
-| `lesson-03-start` | kód zadania |
-| `lesson-03-solved` | riešenie |
+| `lesson-03-start` | pôvodný, úmyselne netestovateľný `OrderService`: výpočet, kurz z API, čas, súbor aj Kafka v jednej metóde |
+| `lesson-03-solved` | refaktorovaný kód: výpočet v `PricingCalculator`, vonkajší svet za interfaces v `Ports.cs`, implementácie v `Adapters.cs`, čas cez `TimeProvider`, registrácia v `Program.cs` |
 
 Projekty:
 
