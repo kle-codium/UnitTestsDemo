@@ -2,6 +2,8 @@
 
 Malé demo API na precvičenie unit testovania. Slúži ako podklad pre workshop o unit testoch: najprv si povieme, aké druhy testov existujú a prečo samotné unit testy nestačia, a potom si na tomto projekte ukážeme, ako sa píšu a čo robia s návrhom kódu.
 
+> Aktuálna verzia kurzu je výuková aplikácia vo vetve `webapp`. Lekcie majú vlastné vetvy `lesson-NN-start` a `lesson-NN-solved`. Táto vetva je pôvodná verzia workshopu so zadaniami v priečinku `exercises`.
+
 ## Doména: cena objednávky
 
 API prijme objednávku, vypočíta jej cenu, uloží ju a pošle správu o novej objednávke.
@@ -25,7 +27,7 @@ Ukážkové požiadavky sú v [UnitTestsDemo.API.http](UnitTestsDemo.API/UnitTes
 
 ## Štruktúra
 
-Štruktúra a rozhrania nižšie platia pre vetvy `after-refactor` a `solution`. Vo vetve `start` je všetka logika v jednej triede `Orders/OrderService.cs`. `PricingCalculator` ani rozhrania tam ešte neexistujú, vzniknú v cvičení 2.
+Štruktúra a interfaces nižšie platia pre vetvy `after-refactor` a `solution`. Vo vetve `start` je všetka logika v jednej triede `Orders/OrderService.cs`. `PricingCalculator` ani interfaces tam ešte neexistujú, vzniknú v cvičení 2.
 
 ```
 UnitTestsDemo.API/
@@ -33,16 +35,16 @@ UnitTestsDemo.API/
   Orders/
     PricingCalculator.cs     čistá biznis logika (cena, zľavy, promo, kurz)
     OrderService.cs          zloženie krokov: kurz, výpočet, uloženie, log, správa
-    Ports.cs                 rozhrania na vonkajší svet
+    Ports.cs                 interfaces na vonkajší svet
     Adapters.cs              ich implementácie
     Models.cs                požiadavka, objednávka, riadok
 UnitTestsDemo/
   UnitTestsDemo.Tests.csproj testovací projekt (xUnit v3, NSubstitute)
 ```
 
-Vonkajší svet je za rozhraniami v `Ports.cs`:
+Vonkajší svet je za interfaces v `Ports.cs`:
 
-| Rozhranie | Čo zastupuje |
+| Interface | Čo zastupuje |
 |---|---|
 | `IExchangeRateProvider` | externé API s kurzami |
 | `IOrderRepository` | databáza (v demo iba slovník v pamäti) |
@@ -56,7 +58,7 @@ Vonkajší svet je za rozhraniami v `Ports.cs`:
 | Vetva | Obsah |
 |---|---|
 | `start` | pôvodný, úmyselne netestovateľný kód: všetko v jednej metóde `OrderService.PlaceOrder` |
-| `after-refactor` | biznis logika vytiahnutá do `PricingCalculator`, závislosti za rozhraniami, správanie rovnaké |
+| `after-refactor` | biznis logika vytiahnutá do `PricingCalculator`, závislosti za interfaces, správanie rovnaké |
 | `solution` | hotové testy a opravy chýb po jednotlivých krokoch (história commitov je súčasť riešenia) |
 
 ## Cvičenia
