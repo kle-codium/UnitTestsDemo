@@ -1,6 +1,6 @@
-# UnitTestsDemo: lekcia 04, Testovacie dvojníky
+# UnitTestsDemo: lekcia 04, Testovacie náhrady
 
-Kód k lekcii **04 Testovacie dvojníky** z výukovej aplikácie o unit testoch. Teória a zadanie sú v aplikácii, nie v tomto repozitári (vetva `webapp`).
+Kód k lekcii **04 Testovacie náhrady** z výukovej aplikácie o unit testoch. Teória a zadanie sú v aplikácii, nie v tomto repozitári (vetva `webapp`).
 
 Lekcia má dve vetvy:
 
